@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxury Watches - Premium Collection</title>
+  <style>
+    /* Basic Reset and Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #121212;
+      color: #eee;
+      overflow-x: hidden;
+    }
+
+    /* Container helpers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: url('https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920') center center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5f5f5;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.6);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.5s ease forwards 0.3s;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.5s ease forwards 0.8s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Product Showcase */
+    .products {
+      background-color: #1f1f1f;
+      padding: 60px 20px;
+    }
+
+    .products-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .products-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #ffd700;
+    }
+
+    .product-grid {
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .product-card {
+      background: #282828;
+      border-radius: 12px;
+      padding: 20px;
+      width: 300px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.15);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: filter 0.3s ease;
+    }
+
+    .product-card:hover .product-image {
+      filter: brightness(110%);
+    }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+      color: #ffd700;
+    }
+
+    .product-desc {
+      font-size: 1rem;
+      color: #ccc;
+      min-height: 48px;
+    }
+
+    /* About Section */
+    .about {
+      padding: 60px 20px;
+      background: #121212;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .about.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      font-size: 1.125rem;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background-color: #1f1f1f;
+      padding: 60px 20px;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .testimonials-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #ffd700;
+    }
+
+    .testimonial-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 20px;
+      padding-bottom: 10px;
+    }
+
+    .testimonial {
+      background: #282828;
+      padding: 25px;
+      border-radius: 12px;
+      min-width: 280px;
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+      color: #eee;
+      font-style: italic;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .testimonial p {
+      margin-bottom: 15px;
+    }
+
+    .testimonial-person {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* Call to Action */
+    .cta-section {
+      background: #121212;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .cta-button {
+      background: none;
+      border: 2.5px solid #ffd700;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #ffd700;
+      padding: 15px 60px;
+      border-radius: 50px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      letter-spacing: 2px;
+      user-select: none;
+      outline-offset: 4px;
+    }
+
+    .cta-button:hover {
+      box-shadow: 0 0 12px 4px #ffd700;
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    footer {
+      background: #1f1f1f;
+      color: #bbb;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .social-icons {
+      margin-bottom: 12px;
+    }
+
+    .social-icons a {
+      color: #ffd700;
+      margin: 0 12px;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+    }
+
+    /* Scrollbar for testimonials */
+    .testimonial-slider::-webkit-scrollbar {
+      height: 8px;
+    }
+    .testimonial-slider::-webkit-scrollbar-track {
+      background: #1f1f1f;
+    }
+    .testimonial-slider::-webkit-scrollbar-thumb {
+      background-color: #ffd700;
+      border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .product-grid {
+        justify-content: center;
+      }
+      .product-card {
+        width: 90%;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero" role="banner" aria-label="Luxury watches hero section">
+    <div class="hero-content">
+      <h1>Timeless Luxury Watches</h1>
+      <p>Elevate your style with our exclusive curated collection</p>
+    </div>
+  </section>
+
+  <!-- Product Showcase -->
+  <section class="products" aria-label="Featured luxury watches">
+    <div class="container">
+      <header class="products-header">
+        <h2>Featured Collections</h2>
+      </header>
+      <div class="product-grid">
+        <article class="product-card" tabindex="0" aria-describedby="desc1">
+          <img class="product-image" src="https://images.pexels.com/photos/277319/pexels-photo-277319.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=480&w=320" alt="Luxury gold wristwatch">
+          <h3 class="product-name">Golden Elegance</h3>
+          <p class="product-desc" id="desc1">A stunning gold-plated watch with classic leather straps.</p>
+        </article>
+        <article class="product-card" tabindex="0" aria-describedby="desc2">
+          <img class="product-image" src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=480&w=320" alt="Modern black men wristwatch">
+          <h3 class="product-name">Midnight Modern</h3>
+          <p class="product-desc" id="desc2">Sleek black stainless steel with cutting-edge design.</p>
+        </article>
+        <article class="product-card" tabindex="0" aria-describedby="desc3">
+          <img class="product-image" src="https://images.pexels.com/photos/3760323/pexels-photo-3760323.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=480&w=320" alt="Silver watch with metal bracelet">
+          <h3 class="product-name">Silver Serenity</h3>
+          <p class="product-desc" id="desc3">Sophisticated silver tone paired with a durable metal bracelet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About Our Brand</h2>
+    <p>Our mission is to provide opulent watches that blend tradition with innovation. Every timepiece is crafted with meticulous attention to detail, reflecting luxury, precision, and timeless elegance.</p>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" aria-label="Customer testimonials">
+    <div class="container">
+      <header class="testimonials-header">
+        <h2>What Our Customers Say</h2>
+      </header>
+      <div class="testimonial-slider" tabindex="0">
+        <blockquote class="testimonial" aria-label="Testimonial from Jessica M">
+          <p>“This watch truly feels like a piece of art. The craftsmanship is unmatched and the design turns heads everywhere I go.”</p>
+          <footer class="testimonial-person">Jessica M.</footer>
+        </blockquote>
+        <blockquote class="testimonial" aria-label="Testimonial from Michael T">
+          <p>“Luxury and comfort combined perfectly. A lifetime investment in style.”</p>
+          <footer class="testimonial-person">Michael T.</footer>
+        </blockquote>
+        <blockquote class="testimonial" aria-label="Testimonial from Alicia R">
+          <p>“I love how timeless this collection feels — every watch makes me feel elegant and confident.”</p>
+          <footer class="testimonial-person">Alicia R.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section" aria-label="Call to action to shop now">
+    <button class="cta-button" aria-label="Shop now for luxury watches">Shop Now</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-icons" role="navigation" aria-label="Social media links">
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" tabindex="0">&#x1F426;</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" tabindex="0">&#x1F4F7;</a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter" tabindex="0">&#x1F426;</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" tabindex="0">&#x1F465;</a>
+    </div>
+    © 2025 Luxury Watches. All rights reserved.
+  </footer>
+
+  <script>
+    // Fade-in effect on scroll for About section
+    function isInViewport(element) {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.75
+      );
+    }
+
+    function handleScroll() {
+      const aboutSection = document.getElementById('about');
+      if (isInViewport(aboutSection)) {
+        aboutSection.classList.add('visible');
+        window.removeEventListener('scroll', handleScroll);
+      }
+    }
+    window.addEventListener('scroll', handleScroll);
+    // Check immediately in case already in view
+    handleScroll();
+  </script>
+
+</body>
+</html>
